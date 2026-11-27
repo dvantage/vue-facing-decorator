@@ -5,7 +5,7 @@ https://facing-dev.github.io/vue-facing-decorator/#/en/quick-start/quick-start?i
 
 # Read me
 
-![GitHub](https://img.shields.io/github/license/facing-dev/vue-facing-decorator) ![npm](https://img.shields.io/npm/v/vue-facing-decorator) ![npm peer dependency version (scoped)](https://img.shields.io/npm/dependency-version/vue-facing-decorator/peer/vue) ![lts](https://img.shields.io/badge/LTS-prepared-blue)
+![GitHub](https://img.shields.io/github/license/dvantage/vue-facing-decorator) ![npm](https://img.shields.io/npm/v/@dvantage/vue-facing-decorator) ![npm peer dependency version (scoped)](https://img.shields.io/npm/dependency-version/@dvantage/vue-facing-decorator/peer/vue) ![lts](https://img.shields.io/badge/LTS-prepared-blue)
 
 Designed for vue 3, do the same work like [vue-class-component](https://github.com/vuejs/vue-class-component) and [vue-property-decorator](https://github.com/kaorun343/vue-property-decorator).
 

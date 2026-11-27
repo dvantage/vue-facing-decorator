@@ -1,5 +1,5 @@
 {
-  "name": "vue-facing-decorator",
+  "name": "@dvantage/vue-facing-decorator",
   "version": "4.0.1",
   "description": "Vue typescript class and decorator based component.",
   "main": "dist/cjs/index.js",
@@ -35,14 +35,22 @@
     "test-stage2": "env NODE_OPTIONS=--no-strip-types TS_NODE_PROJECT='./test/tsconfig/tsconfig.deco-stage2.json' mocha -r ts-node/register --project ./test/tsconfig.json test/test.ts",
     "test-stage3": "env NODE_OPTIONS=--no-strip-types TS_NODE_PROJECT='./test/tsconfig/tsconfig.deco-stage3.json' mocha -r ts-node/register --project ./test/tsconfig.json test/test.ts",
     "build": "npm run build:cjs && npm run build:esm",
-    "build:cjs": "./node_modules/.bin/tsc --project ./tsconfig/tsconfig.cjs.json",
-    "build:esm": "./node_modules/.bin/tsc --project ./tsconfig/tsconfig.esm.json",
+    "build:cjs": "tsc --project ./tsconfig/tsconfig.cjs.json",
+    "build:esm": "tsc --project ./tsconfig/tsconfig.esm.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "watch": "./node_modules/.bin/tsc -outDir dist/esm -module ES6 --watch"
+    "watch": "tsc -outDir dist/esm -module ES6 --watch"
   },
   "author": "",
   "license": "MIT",
+  "contributors": [
+    {
+      "name": "facing-dev"
+    },
+    {
+      "name": "Vladimir Dorogov"
+    }
+  ],
   "peerDependencies": {
     "vue": "^3.0.0"
   },
@@ -65,6 +73,9 @@
   "homepage": "https://github.com/facing-dev/vue-facing-decorator",
   "repository": {
     "type": "git",
-    "url": "git@github.com:facing-dev/vue-facing-decorator.git"
+    "url": "git+https://github.com/dvantage/vue-facing-decorator.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
