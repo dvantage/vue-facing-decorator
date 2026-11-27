@@ -4,5 +4,4 @@
 /.github
 /.gitignore
 /.editorconfig
-/.eslintrc.cjs
-/.eslintignore
+/eslint.config.mjs
