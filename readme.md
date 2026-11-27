@@ -1,51 +1,75 @@
-# IMPORTANT
-There are some issues about v-f-d is not still compatible with modern vue build tools. I suggest every one to use v-f-d with vue in an original way, setup up your decorator environment and use `.tsx templates + .ts class components` to build your project. Everything is being changed without any standrad now. The build tools are unreasonable.
+# @dvantage/vue-facing-decorator
 
-https://facing-dev.github.io/vue-facing-decorator/#/en/quick-start/quick-start?id=in-separated-files-with-tsx
+[![npm](https://img.shields.io/npm/v/@dvantage/vue-facing-decorator?style=flat-square)](https://www.npmjs.com/package/@dvantage/vue-facing-decorator)
+[![License](https://img.shields.io/npm/l/@dvantage/vue-facing-decorator?style=flat-square)](LICENSE)
 
-# Read me
+Class components for Vue 3 with TypeScript decorators.
 
-![GitHub](https://img.shields.io/github/license/dvantage/vue-facing-decorator) ![npm](https://img.shields.io/npm/v/@dvantage/vue-facing-decorator) ![npm peer dependency version (scoped)](https://img.shields.io/npm/dependency-version/@dvantage/vue-facing-decorator/peer/vue) ![lts](https://img.shields.io/badge/LTS-prepared-blue)
+`@dvantage/vue-facing-decorator` is a fork of [vue-facing-decorator](https://github.com/facing-dev/vue-facing-decorator) 4.0.1.
 
-Designed for vue 3, do the same work like [vue-class-component](https://github.com/vuejs/vue-class-component) and [vue-property-decorator](https://github.com/kaorun343/vue-property-decorator).
+## Differences from vue-facing-decorator
 
-* Community desired vue class component with typescript decorators.
-* Compatible with both stage3 and stage2 decorators.
-* Compatible with both TypeScript and JavaScript projects.
-* Safety. Transform ES class to vue option api according to specifications.
-* Performance. Once transform on project loading, ready for everywhere.
-* Support ES class inheritance, vue `extends` and vue `mixins`.
-* [Official recommended](https://class-component.vuejs.org).
+- The `facing-metadata` dependency is inlined into the sources, so the package has no dependencies of its own.
+- The package is built with TypeScript 6 and tested against Vue 3.5.
 
+## Installation
 
+```sh
+npm install @dvantage/vue-facing-decorator
+```
 
-Welcome to suggest and contribute.
+For stage 2 decorators, enable `experimentalDecorators` in `tsconfig.json`:
 
------------------
+```json
+{
+    "compilerOptions": {
+        "experimentalDecorators": true
+    }
+}
+```
 
-# Donate
+Stage 3 decorators are supported as well; the [documentation](https://facing-dev.github.io/vue-facing-decorator/#/en/stage3-decorators/stage3-decorators) covers their setup.
 
-[opencollective](https://opencollective.com/vue-facing-decorator)
+## Usage
 
-# Document
+```vue
+<template>
+    <button @click="increment">{{ count }}</button>
+</template>
 
-[To document](https://facing-dev.github.io/vue-facing-decorator/#/)
+<script lang="ts">
+import { Component, Vue, toNative } from '@dvantage/vue-facing-decorator'
 
-Document languages: English, 简体中文, Portuguese
+@Component
+class Counter extends Vue {
+    count = 0
 
-# Wellknown issues
+    increment() {
+        this.count++
+    }
+}
 
-https://facing-dev.github.io/vue-facing-decorator/#/en/wellknown-issues/wellknown-issues
+export default toNative(Counter)
+</script>
+```
 
-# Discussion
+The class goes into a regular `<script>` block, not `<script setup>`, and `toNative` converts it into a component that Vue can use.
 
-To discord [https://discord.gg/4exxtFgkcz](https://discord.gg/4exxtFgkcz)
+## Documentation
 
-QQ群号 766350254
+The API is the same as in vue-facing-decorator 4.0.1, so [its documentation](https://facing-dev.github.io/vue-facing-decorator/) applies. Only the package name in imports is different.
 
-# Awesome List
+## Development
 
-* [vuex-facing-decorator](https://github.com/wangzhiguoengineer/vuex-facing-decorator)
+```sh
+npm ci
+npm run build
+npm run lint
+npm test
+```
 
-    Binding helpers for Vuex and vue-facing-decorator.
-    
+The tests run twice, with stage 2 and with stage 3 decorators. CI runs the same commands on Node.js 26.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The original library is written by [facing-dev](https://github.com/facing-dev).

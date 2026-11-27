@@ -1,7 +1,7 @@
 {
   "name": "@dvantage/vue-facing-decorator",
   "version": "1.0.0",
-  "description": "Vue typescript class and decorator based component.",
+  "description": "Class components for Vue 3 with TypeScript decorators.",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
   "type": "commonjs",
@@ -70,7 +70,7 @@
     "typescript-eslint": "^8.74.0",
     "vue": "^3.5.46"
   },
-  "homepage": "https://github.com/facing-dev/vue-facing-decorator",
+  "homepage": "https://github.com/dvantage/vue-facing-decorator#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dvantage/vue-facing-decorator.git"
