@@ -61,12 +61,6 @@ describe('decorator Provide',
                     Parent,
                     Child,
                 }
-            }, {
-                global: {
-                    config: {
-                        unwrapInjectedRef: true,
-                    },
-                },
             })
             parent = component.findComponent(Parent)
             child = component.findComponent(Child)
@@ -160,8 +154,8 @@ describe('decorator Provide',
 
             const component = mount(toNative(Comp) as any)
 
-            expect(component.vm.v).to.equal('foo')
-            expect(typeof component.vm.f).to.equal('function')
+            expect((component.vm as any).v).to.equal('foo')
+            expect(typeof (component.vm as any).f).to.equal('function')
         })
     }
 )

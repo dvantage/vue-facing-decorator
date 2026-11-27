@@ -1,5 +1,4 @@
-require('jsdom-global/keys.js').push('SVGElement')
-require('jsdom-global')()
+require('global-jsdom')()
 import './internal/utils'
 import './component'
 import './option/setup'

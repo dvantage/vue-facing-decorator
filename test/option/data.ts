@@ -35,7 +35,7 @@ describe('option data',
                 props: {
                     prop: 'prop test'
                 }
-            }).vm
+            }).vm as any
 
             expect('function').to.equal(typeof CompContext?.data)
             expect('data value').to.equal(vm.data)

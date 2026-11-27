@@ -54,7 +54,7 @@ describe('setup function', () => {
                 }
             }
         })
-        const vm = wrapper.vm
+        const vm = wrapper.vm as any
         it('injects the value provided to the component via composition API', () => {
             expect(vm.injectedValue).to.equal(SETUP_AXIOM)
         })

@@ -79,7 +79,8 @@ describe('decorator Emit',
         })
         it('has an empty array when emitting void', () => {
             const component = mount(CompContext)
-            component.vm.noReturn()
+            const vm = component.vm as any
+            vm.noReturn()
             expect(component.emitted('noReturn')).to.eql([[]])
         })
     }

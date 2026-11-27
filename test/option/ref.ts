@@ -34,8 +34,8 @@ describe('decorator Ref',
                 `,
             })
 
-            expect(component.vm.refName.textContent).to.equal('ref content');
-            expect(component.vm.foo.textContent).to.equal('foo');
+            expect((component.vm as any).refName.textContent).to.equal('ref content');
+            expect((component.vm as any).foo.textContent).to.equal('foo');
         });
     }
 )

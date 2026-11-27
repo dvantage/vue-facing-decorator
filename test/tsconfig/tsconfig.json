@@ -11,8 +11,10 @@
         "allowJs": true,
         "noUnusedLocals": false,
         "useDefineForClassFields": true,
-        "jsx": "preserve"
-   
+        "jsx": "preserve",
+        "types": ["node", "mocha"],
+        "rootDir": "../.."
+
     },
     "files": [
         "../test.ts"
