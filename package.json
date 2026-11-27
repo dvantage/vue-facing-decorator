@@ -1,6 +1,6 @@
 {
   "name": "@dvantage/vue-facing-decorator",
-  "version": "4.0.1",
+  "version": "1.0.0",
   "description": "Vue typescript class and decorator based component.",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
