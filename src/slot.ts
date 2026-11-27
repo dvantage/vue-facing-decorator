@@ -1,4 +1,4 @@
-import { Metadata } from 'facing-metadata'
+import { Metadata } from './facing-metadata'
 import type { InjectConfig } from "./option/inject";
 import type { EmitConfig } from "./option/emit";
 import type { PropsConfig } from "./option/props";
