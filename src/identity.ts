@@ -15,9 +15,7 @@ export interface IdentityAny<T extends IdentityType = IdentityType> extends Iden
     [index: PropertyKey]: any
 }
 
-type MergeRecord<N extends Record<string, any>, O extends Record<string, any>> = {
-    [I in (keyof N) | (keyof O)]: I extends keyof N ? N[I] : I extends keyof O ? O[I] : never
-}
+type MergeRecord<N extends Record<string, any>, O extends Record<string, any>> = N & Omit<O, keyof N>
 
 export type MergeIdentityType<N extends IdentityType, O extends IdentityType> = AssertIs<
     IdentityType,

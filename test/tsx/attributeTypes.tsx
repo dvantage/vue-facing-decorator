@@ -46,6 +46,23 @@ class D extends TSX<{
     }
 }
 
+@Component
+class E extends TSX<{
+    pE?: number
+}>()(Base) {
+
+}
+
+@Component
+class F extends TSX<{
+    pF?: number
+}>()(mixins(E)) {
+    checkType() {
+        const props: F['$props'] = {}
+        return props
+    }
+}
+
 export default {}
 
 

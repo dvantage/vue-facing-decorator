@@ -11,6 +11,7 @@ Class components for Vue 3 with TypeScript decorators.
 
 - The `facing-metadata` dependency is inlined into the sources, so the package has no dependencies of its own.
 - The package is built with TypeScript 6 and tested against Vue 3.5.
+- Optional props declared through `TSX<Props>()` stay optional in the component types, also when the component is passed through `mixins()`.
 
 ## Installation
 
