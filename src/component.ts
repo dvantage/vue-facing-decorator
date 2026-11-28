@@ -160,6 +160,15 @@ function build(cons: VueCons, option: ComponentOption) {
     component.__vfdConstructor = cons
     slot.cachedVueComponent = component;
     (cons as any).__vccOpts = component
+    Object.defineProperty(cons, '__hmrId', {
+        configurable: true,
+        get() {
+            return component.__hmrId
+        },
+        set(hmrId: string) {
+            component.__hmrId = hmrId
+        },
+    })
 }
 
 export const ComponentBase = optionNullableClassDecorator((cons: VueCons, option?: ComponentOption) => {
